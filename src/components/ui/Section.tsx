@@ -8,8 +8,8 @@ interface SectionProps {
 
 export default function Section({ children, className = "", id }: SectionProps) {
   return (
-    <section id={id} className={`py-20 px-6 ${className}`}>
-      <div className="max-w-7xl mx-auto">
+    <section id={id} className={`py-20 px-4 md:px-8 lg:px-12 ${className}`}>
+      <div className="max-w-[1440px] mx-auto">
         {children}
       </div>
     </section>

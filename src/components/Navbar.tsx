@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { NAV_LINKS, DOCTOR_INFO } from "@/lib/constants";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,39 +17,28 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: "Home", href: "#" },
-    { label: "About", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Testimonials", href: "#testimonials" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Blog", href: "#blog" },
-    { label: "Contact", href: "#contact" },
-  ];
-
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled ? "bg-white shadow-lg py-3" : "bg-white/95 backdrop-blur-sm py-4"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
         <div className="flex items-center justify-between">
           {/* Logo/Brand */}
-          <a href="#" className="flex items-center gap-3">
+          <a href="/" className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink to-rose flex items-center justify-center shadow-md">
-              <span className="text-white font-bold text-xl">SG</span>
+              <span className="text-white font-bold text-xl">{DOCTOR_INFO.initials}</span>
             </div>
             <div>
-              <h1 className="text-lg md:text-xl font-bold text-text-dark">Dr. Sahira Gul</h1>
+              <h1 className="text-lg md:text-xl font-bold text-text-dark">{DOCTOR_INFO.name}</h1>
               <p className="text-xs text-text-gray">Dermatologist</p>
             </div>
           </a>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
@@ -63,7 +53,7 @@ export default function Navbar() {
           {/* CTA Button */}
           <div className="hidden lg:block">
             <a
-              href="#appointment"
+              href="/#appointment"
               className="inline-flex items-center gap-2 bg-rose text-white px-6 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all hover:scale-105 shadow-md"
             >
               <Calendar className="w-5 h-5" />
@@ -74,7 +64,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-lg bg-pink text-rose"
+            className="lg:hidden p-2 rounded-lg bg-pink text-rose cursor-pointer"
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -92,7 +82,7 @@ export default function Navbar() {
               className="lg:hidden overflow-hidden"
             >
               <div className="py-4 space-y-3">
-                {navLinks.map((link) => (
+                {NAV_LINKS.map((link) => (
                   <a
                     key={link.label}
                     href={link.href}
@@ -103,7 +93,7 @@ export default function Navbar() {
                   </a>
                 ))}
                 <a
-                  href="#appointment"
+                  href="/#appointment"
                   onClick={() => setIsOpen(false)}
                   className="block text-center bg-rose text-white px-6 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all shadow-md"
                 >

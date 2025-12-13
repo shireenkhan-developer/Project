@@ -1,77 +1,99 @@
 "use client";
 
-import { Sparkles, Zap, Droplets, Shield, Scan, Sun } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import Section from "../ui/Section";
-import SectionTitle from "../ui/SectionTitle";
-import ServiceCard from "./ServiceCard";
 import AnimatedContainer from "../ui/AnimatedContainer";
 import { staggerChildren, staggerItem } from "@/lib/animations";
+import { SERVICES } from "@/lib/constants";
 
 export default function Services() {
-  const services = [
-    {
-      icon: Shield,
-      title: "Acne Treatment",
-      description: "Comprehensive acne solutions tailored to your skin type, from topical treatments to advanced therapies.",
-      category: "pink" as const,
-      categoryLabel: "Medical",
-    },
-    {
-      icon: Sparkles,
-      title: "Anti-Aging Solutions",
-      description: "Reduce fine lines and wrinkles with Botox, fillers, and non-invasive rejuvenation treatments.",
-      category: "lavender" as const,
-      categoryLabel: "Cosmetic",
-    },
-    {
-      icon: Zap,
-      title: "Laser Therapy",
-      description: "State-of-the-art laser treatments for hair removal, pigmentation, and skin resurfacing.",
-      category: "peach" as const,
-      categoryLabel: "Advanced",
-    },
-    {
-      icon: Droplets,
-      title: "Chemical Peels",
-      description: "Customized peels to improve texture, tone, and clarity for a radiant complexion.",
-      category: "pink" as const,
-      categoryLabel: "Medical",
-    },
-    {
-      icon: Scan,
-      title: "Skin Analysis",
-      description: "Comprehensive skin health evaluations using advanced diagnostic technology.",
-      category: "lavender" as const,
-      categoryLabel: "Diagnostic",
-    },
-    {
-      icon: Sun,
-      title: "Sun Damage Repair",
-      description: "Treatments to reverse sun damage, hyperpigmentation, and restore your skin's natural beauty.",
-      category: "peach" as const,
-      categoryLabel: "Restorative",
-    },
-  ];
 
   return (
-    <Section className="bg-white" id="services">
+    <Section className="bg-cream" id="services">
       <AnimatedContainer variants={staggerChildren}>
-        <SectionTitle
-          title="Our Services"
-          subtitle="Comprehensive dermatology solutions combining medical expertise with aesthetic excellence"
-        />
+        <div className="text-center mb-12">
+          <span className="text-rose font-semibold uppercase tracking-wider text-sm">Our Services</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-text-dark mt-2">
+            Medical Aesthetic<br />Procedures
+          </h2>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <AnimatedContainer key={index} variants={staggerItem}>
-              <ServiceCard {...service} />
-            </AnimatedContainer>
+        <div className="space-y-6">
+          {/* Services in rows of 2 on desktop, 1 on mobile */}
+          {Array.from({ length: Math.ceil(SERVICES.length / 2) }).map((_, rowIndex) => (
+            <div key={rowIndex} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {SERVICES.slice(rowIndex * 2, rowIndex * 2 + 2).map((service, index) => {
+                const isLeftCard = index % 2 === 0;
+                return (
+                  <AnimatedContainer key={service.title} variants={staggerItem}>
+                    {/* Mobile Card */}
+                    <div className="md:hidden bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer border-l-4 border-rose">
+                      <div className="flex flex-col">
+                        {/* Image on top for mobile */}
+                        <div className="w-full h-48 relative bg-pink/20 overflow-hidden">
+                          <Image
+                            src={service.image}
+                            alt={service.title}
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                        {/* Text Content */}
+                        <div className="p-5">
+                          <h3 className="text-lg font-bold text-text-dark mb-2 group-hover:text-rose transition-colors">
+                            {service.title}
+                          </h3>
+                          <p className="text-text-gray text-sm leading-relaxed mb-4">
+                            {service.description}
+                          </p>
+                          <Link 
+                            href={`/services/${service.slug}`}
+                            className="bg-rose text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-rose/90 transition-all inline-block"
+                          >
+                            Detail
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Desktop Card */}
+                    <div className={`hidden md:block bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer hover:bg-rose/5 h-[200px] ${isLeftCard ? 'border-r-4' : 'border-l-4'} border-rose`}>
+                      <div className={`flex ${isLeftCard ? 'flex-row' : 'flex-row-reverse'} h-full`}>
+                        {/* Text Content */}
+                        <div className="flex-1 p-6 flex flex-col justify-center">
+                          <h3 className="text-xl font-bold text-text-dark mb-2 group-hover:text-rose transition-colors">
+                            {service.title}
+                          </h3>
+                          <p className="text-text-gray text-sm leading-relaxed mb-4 line-clamp-3">
+                            {service.description}
+                          </p>
+                          <Link 
+                            href={`/services/${service.slug}`}
+                            className="bg-rose text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-rose/90 transition-all w-fit inline-block"
+                          >
+                            Detail
+                          </Link>
+                        </div>
+                        
+                        {/* Image */}
+                        <div className="w-44 h-full relative bg-pink/20 flex-shrink-0 overflow-hidden">
+                          <Image
+                            src={service.image}
+                            alt={service.title}
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </AnimatedContainer>
+                );
+              })}
+            </div>
           ))}
         </div>
       </AnimatedContainer>
     </Section>
   );
 }
-
-
-

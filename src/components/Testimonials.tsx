@@ -1,142 +1,76 @@
 "use client";
 
-import { useState } from "react";
-import { Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Star } from "lucide-react";
 import Section from "./ui/Section";
-import SectionTitle from "./ui/SectionTitle";
-import PastelCard from "./ui/PastelCard";
 import AnimatedContainer from "./ui/AnimatedContainer";
 import { fadeInUp } from "@/lib/animations";
-import { motion, AnimatePresence } from "framer-motion";
+import { TESTIMONIALS_ROW_1, TESTIMONIALS_ROW_2, Testimonial } from "@/lib/constants";
 
-interface Testimonial {
-  id: number;
-  name: string;
-  treatment: string;
-  rating: number;
-  text: string;
-  date: string;
-}
+const Stars = () => (
+  <div className="flex gap-0.5 mb-2">
+    {[...Array(5)].map((_, i) => (
+      <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+    ))}
+  </div>
+);
 
 export default function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
 
-  const testimonials: Testimonial[] = [
-    {
-      id: 1,
-      name: "Emily Rodriguez",
-      treatment: "Acne Treatment",
-      rating: 5,
-      text: "Dr. Mitchell completely transformed my skin! After struggling with acne for years, her personalized treatment plan gave me the clear, confident skin I always wanted. The entire team is professional and caring.",
-      date: "2 weeks ago",
-    },
-    {
-      id: 2,
-      name: "Michael Chen",
-      treatment: "Laser Hair Removal",
-      rating: 5,
-      text: "Outstanding experience from start to finish. The laser hair removal treatments were virtually painless and the results exceeded my expectations. Highly recommend!",
-      date: "1 month ago",
-    },
-    {
-      id: 3,
-      name: "Sarah Johnson",
-      treatment: "Anti-Aging Treatment",
-      rating: 5,
-      text: "I've been seeing Dr. Mitchell for anti-aging treatments and couldn't be happier. She has a gentle touch and really takes time to understand your goals. My skin looks and feels amazing!",
-      date: "3 weeks ago",
-    },
-    {
-      id: 4,
-      name: "David Thompson",
-      treatment: "Skin Analysis",
-      rating: 5,
-      text: "The comprehensive skin analysis was eye-opening. Dr. Mitchell explained everything clearly and developed a personalized skincare routine that has made a huge difference.",
-      date: "1 week ago",
-    },
-  ];
-
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const current = testimonials[currentIndex];
+  const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => (
+    <div className="w-[360px] md:w-[500px] flex-shrink-0 px-2 md:px-3">
+      <div className="bg-white rounded-2xl p-4 md:p-6 shadow-sm hover:shadow-md transition-shadow h-[320px] md:h-[340px] border border-gray-100 overflow-hidden">
+        <Stars />
+        <h4 className="text-rose font-semibold text-base md:text-lg mb-1">
+          {testimonial.name}
+        </h4>
+        <p className="text-text-gray/60 text-xs mb-2 md:mb-3">{testimonial.date}</p>
+        <p className="text-text-gray leading-relaxed text-xs md:text-sm line-clamp-[12]">
+          {testimonial.text}
+        </p>
+      </div>
+    </div>
+  );
 
   return (
-    <Section className="bg-white" id="testimonials">
+    <Section className="bg-cream overflow-hidden" id="testimonials">
       <AnimatedContainer variants={fadeInUp}>
-        <SectionTitle
-          title="Patient Stories"
-          subtitle="Hear from our satisfied patients about their experiences"
-        />
+        <div className="text-center mb-12">
+          <span className="text-rose font-semibold tracking-wider uppercase text-sm">
+            Client Reviews
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-text-dark mt-3">
+            What Are Our Patients Saying?
+          </h2>
+        </div>
       </AnimatedContainer>
 
-      <div className="max-w-4xl mx-auto">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentIndex}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-          >
-            <PastelCard variant="pink" className="p-8 md:p-12">
-              {/* Stars */}
-              <div className="flex justify-center gap-1 mb-6">
-                {[...Array(current.rating)].map((_, i) => (
-                  <Star key={i} className="w-6 h-6 fill-rose text-rose" />
-                ))}
-              </div>
-
-              {/* Quote */}
-              <blockquote className="text-xl md:text-2xl text-text-dark text-center mb-8 leading-relaxed">
-                "{current.text}"
-              </blockquote>
-
-              {/* Author */}
-              <div className="text-center space-y-1">
-                <p className="font-bold text-lg text-text-dark">{current.name}</p>
-                <p className="text-text-gray">{current.treatment}</p>
-                <p className="text-sm text-text-gray">{current.date}</p>
-              </div>
-            </PastelCard>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Navigation */}
-        <div className="flex items-center justify-center gap-4 mt-8">
-          <button
-            onClick={prevTestimonial}
-            className="bg-pink p-3 rounded-full shadow-md hover:bg-rose hover:text-white transition-colors"
-            aria-label="Previous testimonial"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-
-          <div className="flex gap-2">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`w-3 h-3 rounded-full transition-all ${
-                  index === currentIndex ? "bg-rose w-8" : "bg-pink"
-                }`}
-                aria-label={`Go to testimonial ${index + 1}`}
-              />
+      {/* Row 1 - Sliding Left */}
+      <div className="relative mb-6">
+        {/* Fade overlays - minimal */}
+        <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-cream to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-cream to-transparent z-10 pointer-events-none"></div>
+        
+        <div className="overflow-hidden">
+          <div className="flex w-max animate-scroll-left">
+            {[...TESTIMONIALS_ROW_1, ...TESTIMONIALS_ROW_1].map((testimonial, index) => (
+              <TestimonialCard key={`row1-${index}`} testimonial={testimonial} />
             ))}
           </div>
+        </div>
+      </div>
 
-          <button
-            onClick={nextTestimonial}
-            className="bg-pink p-3 rounded-full shadow-md hover:bg-rose hover:text-white transition-colors"
-            aria-label="Next testimonial"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
+      {/* Row 2 - Sliding Right */}
+      <div className="relative">
+        {/* Fade overlays - minimal */}
+        <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-cream to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-cream to-transparent z-10 pointer-events-none"></div>
+        
+        <div className="overflow-hidden">
+          <div className="flex w-max animate-scroll-right">
+            {[...TESTIMONIALS_ROW_2, ...TESTIMONIALS_ROW_2].map((testimonial, index) => (
+              <TestimonialCard key={`row2-${index}`} testimonial={testimonial} />
+            ))}
+          </div>
         </div>
       </div>
     </Section>

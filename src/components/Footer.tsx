@@ -1,44 +1,49 @@
 "use client";
 
-import { Heart, Mail, Phone, MapPin } from "lucide-react";
+import { Heart, Mail, Phone, MapPin, Instagram } from "lucide-react";
+import { FacebookIcon, WhatsAppIcon } from "./ui/SocialIcons";
+import { FOOTER_QUICK_LINKS, FOOTER_SERVICES, DOCTOR_INFO, CLINIC_INFO, SOCIAL_LINKS } from "@/lib/constants";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const quickLinks = [
-    { label: "About", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Testimonials", href: "#testimonials" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Blog", href: "#blog" },
-  ];
-
-  const services = [
-    "Acne Treatment",
-    "Anti-Aging",
-    "Laser Therapy",
-    "Chemical Peels",
-    "Skin Analysis",
-    "Sun Damage Repair",
+  const socialLinksArray = [
+    { Icon: FacebookIcon, label: "Facebook", href: SOCIAL_LINKS.facebook },
+    { Icon: Instagram, label: "Instagram", href: SOCIAL_LINKS.instagram },
+    { Icon: WhatsAppIcon, label: "WhatsApp", href: SOCIAL_LINKS.whatsapp },
   ];
 
   return (
-    <footer className="bg-pink py-16 px-6">
-      <div className="max-w-7xl mx-auto">
+    <footer className="bg-pastel-hero py-16 px-4 md:px-8 lg:px-12">
+      <div className="max-w-[1440px] mx-auto">
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="space-y-4">
             <h3 className="text-2xl font-bold text-text-dark">
-              Dr. Sahira Gul
+              {DOCTOR_INFO.name}
             </h3>
             <p className="text-text-gray leading-relaxed">
-              Consultant Dermatologist & Aesthetic Medicine Expert providing personalized 
-              care for all your skin health needs.
+              {DOCTOR_INFO.title} with {DOCTOR_INFO.experience}. 
+              {DOCTOR_INFO.credentials}. Specialized in medical, surgical & cosmetic dermatology.
             </p>
             <div className="flex items-center gap-2 text-rose">
               <Heart className="w-5 h-5 fill-rose" />
-              <span className="font-semibold">Trusted Care</span>
+              <span className="font-semibold">{DOCTOR_INFO.experience} Trusted Care</span>
+            </div>
+            {/* Social Icons */}
+            <div className="flex gap-3 pt-2">
+              {socialLinksArray.map((social, index) => (
+                <a
+                  key={index}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="bg-white p-2 rounded-full hover:bg-rose hover:text-white transition-all text-rose"
+                >
+                  <social.Icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -46,7 +51,7 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-bold text-text-dark mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              {quickLinks.map((link, index) => (
+              {FOOTER_QUICK_LINKS.map((link, index) => (
                 <li key={index}>
                   <a
                     href={link.href}
@@ -63,7 +68,7 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-bold text-text-dark mb-4">Services</h4>
             <ul className="space-y-2">
-              {services.map((service, index) => (
+              {FOOTER_SERVICES.map((service, index) => (
                 <li key={index}>
                   <a
                     href="#services"
@@ -82,21 +87,26 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-2">
                 <MapPin className="w-5 h-5 text-rose flex-shrink-0 mt-0.5" />
-                <span className="text-text-gray">
-                  Islamabad<br />
-                  Pakistan
-                </span>
+                <a 
+                  href={CLINIC_INFO.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-gray hover:text-rose transition-colors"
+                >
+                  {CLINIC_INFO.name}<br />
+                  {CLINIC_INFO.address}
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-5 h-5 text-rose flex-shrink-0" />
-                <a href="tel:5551234567" className="text-text-gray hover:text-rose transition-colors">
-                  (555) 123-4567
+                <a href={CLINIC_INFO.phoneLink} className="text-text-gray hover:text-rose transition-colors">
+                  {CLINIC_INFO.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-5 h-5 text-rose flex-shrink-0" />
-                <a href="mailto:contact@drsahiragul.com" className="text-text-gray hover:text-rose transition-colors">
-                  contact@drsahiragul.com
+                <a href={`mailto:${CLINIC_INFO.email}`} className="text-text-gray hover:text-rose transition-colors">
+                  {CLINIC_INFO.email}
                 </a>
               </li>
             </ul>
@@ -106,22 +116,21 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-rose pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-text-gray text-sm">
-            © {currentYear} Dr. Sahira Gul - Dermatology. All rights reserved.
+            © {currentYear} {DOCTOR_INFO.name} - Dermatology. All rights reserved.
           </p>
-          <div className="flex gap-6 text-sm">
-            <a href="#" className="text-text-gray hover:text-rose transition-colors">
-              Privacy Policy
+          <p className="text-text-gray text-sm">
+            Website Developer:{" "}
+            <a 
+              href="https://iamshireen.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-rose underline font-medium hover:text-rose/80"
+            >
+              Shireen Khan
             </a>
-            <a href="#" className="text-text-gray hover:text-rose transition-colors">
-              Terms of Service
-            </a>
-            <a href="#" className="text-text-gray hover:text-rose transition-colors">
-              HIPAA Notice
-            </a>
-          </div>
+          </p>
         </div>
       </div>
     </footer>
   );
 }
-

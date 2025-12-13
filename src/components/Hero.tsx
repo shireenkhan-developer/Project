@@ -1,14 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, Sparkles, MapPin } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
 import { fadeInUp, fadeIn } from "@/lib/animations";
+import { DOCTOR_INFO } from "@/lib/constants";
 import Image from "next/image";
 
 export default function Hero() {
   return (
     <section className="bg-pastel-hero min-h-screen flex items-center py-20 pt-32">
-      <div className="max-w-7xl mx-auto w-full px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-20 items-center">
+      <div className="max-w-[1440px] mx-auto w-full px-4 md:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-16 items-center">
         {/* Left Content */}
         <motion.div
           initial="initial"
@@ -17,10 +18,6 @@ export default function Hero() {
           className="space-y-6"
         >
           <motion.div variants={fadeInUp} className="space-y-2">
-            <div className="flex items-center gap-2 text-rose">
-              <Sparkles className="w-5 h-5" />
-              <span className="font-medium">Expert Dermatology Care</span>
-            </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-text-dark leading-tight">
               Skin Concerns?
               <br />
@@ -30,21 +27,19 @@ export default function Hero() {
 
           <motion.div variants={fadeInUp} className="space-y-3">
             <div className="space-y-1">
-              <h2 className="text-2xl md:text-3xl font-bold text-text-dark">Dr. Sahira Gul</h2>
-              <p className="text-rose font-semibold">Consultant Dermatologist | Aesthetic Medicine Expert</p>
-              <p className="text-text-gray text-sm">M.B.B.S | F.C.P.S (Dermatology)</p>
+              <h2 className="text-2xl md:text-3xl font-bold text-text-dark">{DOCTOR_INFO.name}</h2>
+              <p className="text-rose font-semibold">{DOCTOR_INFO.title}</p>
+              <p className="text-text-gray text-sm">{DOCTOR_INFO.credentials} | {DOCTOR_INFO.experience}</p>
             </div>
             
             <p className="text-lg text-text-gray leading-relaxed">
-              Providing personalized, compassionate dermatological care with cutting-edge 
-              treatments and a patient-centered approach. Transform your skin health journey 
-              with expert medical and aesthetic solutions.
+              {DOCTOR_INFO.shortBio}
             </p>
 
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2 text-text-dark">
                 <MapPin className="w-5 h-5 text-rose" />
-                <span className="font-medium">Islamabad, Pakistan</span>
+                <span className="font-medium">{DOCTOR_INFO.location}</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="relative">
@@ -83,7 +78,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="relative flex items-center justify-center w-full"
         >
-          <div className="relative w-full max-w-sm mx-auto">
+          <div className="relative w-full max-w-md mx-auto">
             {/* Decorative background circles */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-lavender/30 to-peach/30 rounded-full blur-3xl"></div>
             
@@ -92,7 +87,7 @@ export default function Hero() {
               <div className="relative w-full aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/60 backdrop-blur-sm">
                 <Image
                   src="/profile.jpeg"
-                  alt="Dr. Sahira Gul"
+                  alt={DOCTOR_INFO.name}
                   fill
                   className="object-cover object-top"
                   priority
