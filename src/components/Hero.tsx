@@ -9,7 +9,7 @@ import Image from "next/image";
 export default function Hero() {
   return (
     <section className="bg-pastel-hero min-h-screen flex items-center py-20 pt-32">
-      <div className="max-w-[1440px] mx-auto w-full px-4 md:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-16 items-center">
+      <div className="container-main grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-16 items-center">
         {/* Left Content */}
         <motion.div
           initial="initial"

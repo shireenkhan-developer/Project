@@ -30,6 +30,30 @@
   --font-sans: 'Poppins', system-ui, sans-serif;
 }
 
+/* Main Container - ensures consistent width across environments */
+.container-main {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .container-main {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-main {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
 /* Gradient Utilities */
 .bg-pastel-hero {
   background: linear-gradient(135deg, var(--pink), var(--peach));

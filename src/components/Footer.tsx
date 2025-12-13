@@ -14,8 +14,8 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-pastel-hero py-16 px-4 md:px-8 lg:px-12">
-      <div className="max-w-[1440px] mx-auto">
+    <footer className="bg-pastel-hero py-16">
+      <div className="container-main">
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="space-y-4">

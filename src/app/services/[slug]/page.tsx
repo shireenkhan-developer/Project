@@ -80,8 +80,8 @@ export default function ServicePage() {
       </section>
 
       {/* Content Section */}
-      <section className="py-16 px-4 md:px-8 lg:px-12">
-        <div className="max-w-[1440px] mx-auto">
+      <section className="py-16">
+        <div className="container-main">
           <div className="grid md:grid-cols-2 gap-12 items-start">
             {/* Service Image Card */}
             <motion.div
@@ -140,8 +140,8 @@ export default function ServicePage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-16 px-4 md:px-8 lg:px-12 bg-cream">
-        <div className="max-w-[1440px] mx-auto">
+      <section className="py-16 bg-cream">
+        <div className="container-main">
           <motion.div
             initial="initial"
             whileInView="animate"
@@ -171,8 +171,8 @@ export default function ServicePage() {
       </section>
 
       {/* Process Section */}
-      <section className="py-16 px-4 md:px-8 lg:px-12 bg-white">
-        <div className="max-w-[1440px] mx-auto">
+      <section className="py-16 bg-white">
+        <div className="container-main">
           <motion.div
             initial="initial"
             whileInView="animate"
@@ -205,8 +205,8 @@ export default function ServicePage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 px-4 md:px-8 lg:px-12 bg-cream">
-        <div className="max-w-4xl mx-auto">
+      <section className="py-16 bg-cream">
+        <div className="container-main max-w-4xl">
           <motion.div
             initial="initial"
             whileInView="animate"
@@ -256,8 +256,8 @@ export default function ServicePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 px-4 md:px-8 lg:px-12 bg-pastel-hero">
-        <div className="max-w-5xl mx-auto text-center">
+      <section className="py-16 bg-pastel-hero">
+        <div className="container-main max-w-5xl text-center">
           <motion.div
             initial="initial"
             whileInView="animate"

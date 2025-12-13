@@ -23,7 +23,7 @@ export default function Navbar() {
         scrolled ? "bg-white shadow-lg py-3" : "bg-white/95 backdrop-blur-sm py-4"
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
+      <div className="container-main">
         <div className="flex items-center justify-between">
           {/* Logo/Brand */}
           <a href="/" className="flex items-center gap-3">
