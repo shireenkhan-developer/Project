@@ -89,8 +89,10 @@ export default function Hero() {
                   src="/profile.jpeg"
                   alt={DOCTOR_INFO.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 400px"
                   className="object-cover object-top"
                   priority
+                  quality={85}
                 />
               </div>
               

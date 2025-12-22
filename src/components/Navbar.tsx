@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV_LINKS, DOCTOR_INFO } from "@/lib/constants";
@@ -8,6 +9,8 @@ import { NAV_LINKS, DOCTOR_INFO } from "@/lib/constants";
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,6 +19,60 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Handle navigation with hash scrolling
+  const handleHashNavigation = (href: string, e?: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e) {
+      e.preventDefault();
+    }
+    
+    // Close mobile menu
+    setIsOpen(false);
+    
+    const hash = href.split('#')[1];
+    
+    // If we're on a different page, use window.location for reliable hash navigation
+    if (pathname !== '/' && href.startsWith('/#')) {
+      window.location.href = href;
+      return;
+    }
+    
+    // On the same page, scroll to element with retry logic for lazy-loaded components
+    if (hash) {
+      scrollToHash(hash);
+    } else {
+      router.push(href);
+    }
+  };
+
+  // Helper function to scroll to hash with retry logic for lazy-loaded components
+  const scrollToHash = (hash: string) => {
+    if (!hash) return;
+    
+    // Update URL hash
+    window.location.hash = hash;
+    
+    const scrollToElement = (retries = 0) => {
+      const element = document.querySelector(`#${hash}`);
+      if (element) {
+        // Account for fixed navbar height
+        const navbarHeight = 80;
+        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+        const offsetPosition = Math.max(0, elementPosition - navbarHeight);
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      } else if (retries < 15) {
+        // Retry up to 15 times (1.5 seconds total) waiting for lazy-loaded components
+        setTimeout(() => scrollToElement(retries + 1), 100);
+      }
+    };
+    
+    // Start scrolling immediately, with retries
+    scrollToElement();
+  };
 
   return (
     <nav
@@ -86,7 +143,13 @@ export default function Navbar() {
                   <a
                     key={link.label}
                     href={link.href}
-                    onClick={() => setIsOpen(false)}
+                    onClick={(e) => {
+                      if (link.href.startsWith('/#')) {
+                        handleHashNavigation(link.href, e);
+                      } else {
+                        setIsOpen(false);
+                      }
+                    }}
                     className="block py-2 px-4 text-text-gray hover:text-rose hover:bg-pink rounded-lg transition-colors font-medium"
                   >
                     {link.label}
@@ -94,7 +157,7 @@ export default function Navbar() {
                 ))}
                 <a
                   href="/#appointment"
-                  onClick={() => setIsOpen(false)}
+                  onClick={(e) => handleHashNavigation("/#appointment", e)}
                   className="block text-center bg-rose text-white px-6 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all shadow-md"
                 >
                   <div className="flex items-center justify-center gap-2">

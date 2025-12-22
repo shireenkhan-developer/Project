@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Heart, Mail, Phone, MapPin, Instagram } from "lucide-react";
 import { FacebookIcon, WhatsAppIcon } from "./ui/SocialIcons";
 import { FOOTER_QUICK_LINKS, FOOTER_SERVICES, DOCTOR_INFO, CLINIC_INFO, SOCIAL_LINKS } from "@/lib/constants";
@@ -70,12 +71,12 @@ export default function Footer() {
             <ul className="space-y-2">
               {FOOTER_SERVICES.map((service, index) => (
                 <li key={index}>
-                  <a
-                    href="#services"
+                  <Link
+                    href="/#services"
                     className="text-text-gray hover:text-rose transition-colors"
                   >
                     {service}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

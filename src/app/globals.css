@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -27,7 +26,7 @@
   --color-cream: var(--cream);
   --color-text-dark: var(--text-dark);
   --color-text-gray: var(--text-gray);
-  --font-sans: 'Poppins', system-ui, sans-serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
 }
 
 /* Main Container - ensures consistent width across environments */
@@ -83,7 +82,6 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Poppins', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

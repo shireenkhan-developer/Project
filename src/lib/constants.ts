@@ -60,12 +60,12 @@ export const NAV_LINKS = [
 ];
 
 export const FOOTER_QUICK_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
-  { label: "Services", href: "#services" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
+  { label: "About", href: "/#about" },
+  { label: "Education", href: "/#education" },
+  { label: "Services", href: "/#services" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export const FOOTER_SERVICES = [
